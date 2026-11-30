@@ -4,7 +4,13 @@
       "+{0} weitere": "+{0} more",
       "Als Nächstes: {0}{1}.": "Next up: {0}{1}.",
       "Angemeldete Personen": "Registered people",
+      "Anmelden": "Register",
+      "Bitte öffne den Link oder scanne den QR-Code deiner Veranstaltung, um dich anzumelden.": "Please open the link or scan the QR code for your event to register.",
+      "Danke, du bist angemeldet!": "Thank you, you're registered!",
+      "Das Absenden hat nicht geklappt. Bitte versuche es noch einmal.": "Submission failed. Please try again.",
+      "Dieser Link ist nicht mehr gültig. Bitte den aktuellen Link oder QR-Code verwenden.": "This link is no longer valid. Please use the current link or QR code.",
       "Erste Veranstaltung anlegen": "Create first event",
+      "Keine Verbindung — deine Eingaben sind gesichert.": "No connection — your entries are saved.",
       "Kommende Veranstaltungen": "Upcoming events",
       "Lege deine erste Veranstaltung an und zeige ihren QR-Code.": "Create your first event and show its QR code.",
       "Mitglied werden": "Become a member",
@@ -18,9 +24,11 @@
       "QR-Code „Mitglied werden“ zeigen": "Show \"Become a member\" QR code",
       "Sportart": "Sport",
       "Veranstaltung anlegen": "Create event",
+      "Weitere Person anmelden": "Register another person",
       "Wunsch-Sportarten": "Desired sports",
       "Zuletzt wollte {0} Mitglied werden.": "Most recently, {0} wanted to become a member.",
-      "vorbei": "over"
+      "vorbei": "over",
+      "{0} {1} · {2} Person(en) für {3}": "{0} {1} · {2} person(s) for {3}"
     }
   },
   "v": 1
