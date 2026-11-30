@@ -1,0 +1,207 @@
+{
+  "version": 1,
+  "language": "de",
+  "understanding": {
+    "summary": "Der Sportverein legt Veranstaltungen mit Titel, Datum und Ort an. Jede Veranstaltung hat einen eigenen QR-Code zur Anmeldung, der sich mit einem Klick bildschirmfüllend in einem eigenen Browsertab öffnet. Gäste scannen ihn und melden sich ohne Login mit Name und Anzahl der Personen für genau diese Veranstaltung an. Zusätzlich gibt es die allgemeine Seite „Mitglied werden“ für alle gleich, auf der Interessierte Name, E-Mail-Adresse und gewünschte Sportart eintragen; auch ihr QR-Code öffnet sich mit einem Klick bildschirmfüllend, etwa für den Empfang. Die Übersicht zeigt die Anmeldungen je Veranstaltung und die neuen Mitgliedsanfragen.",
+    "outside_users": [
+      {
+        "who": "Gäste",
+        "does": "melden sich per QR-Code ohne Login für eine bestimmte Veranstaltung an (Name, Anzahl der Personen)"
+      },
+      {
+        "who": "Interessierte",
+        "does": "stellen über die allgemeine Seite Mitglied werden eine Anfrage mit Name, E-Mail und Wunschsportart"
+      }
+    ],
+    "roles": [
+      "Vereinsverwaltung"
+    ],
+    "main_tasks": [
+      "Veranstaltungen anlegen",
+      "QR-Code einer Veranstaltung bildschirmfüllend zeigen",
+      "QR-Code der Seite Mitglied werden am Empfang zeigen",
+      "Anmeldungen je Veranstaltung ansehen",
+      "Mitgliedsanfragen ansehen"
+    ],
+    "platform_roles": [
+      {
+        "persona": "Vereinsverwaltung",
+        "role": "datenverarbeitung",
+        "apps": [
+          "veranstaltungen",
+          "veranstaltungsanmeldungen",
+          "mitglied_werden"
+        ]
+      }
+    ],
+    "wish_kind": "plain",
+    "wish_signals": []
+  },
+  "flows": [],
+  "public_pages": [
+    {
+      "slug": "veranstaltung-anmelden",
+      "purpose": "Gäste öffnen den Link oder QR-Code genau einer Veranstaltung und melden sich ohne Login mit Vorname, Nachname und Anzahl der Personen an.",
+      "designed": false,
+      "publish": true,
+      "lists": [
+        {
+          "entity": "veranstaltungen",
+          "columns": [
+            "titel",
+            "datum",
+            "ort"
+          ],
+          "filter": null,
+          "max_records": null
+        }
+      ],
+      "creates": [
+        {
+          "entity": "veranstaltungsanmeldungen",
+          "fields": {
+            "veranstaltung": "picked",
+            "vorname": "user",
+            "nachname": "user",
+            "anzahl_personen": "user"
+          },
+          "fixed": {}
+        }
+      ],
+      "visitor_fields": [],
+      "page_sets": [],
+      "record_key": {},
+      "editable": {},
+      "edit_own": false,
+      "link_param": {
+        "name": "veranstaltung",
+        "entity": "veranstaltungen",
+        "label_field": "titel"
+      },
+      "door_per_record": {
+        "entity": "veranstaltungen",
+        "param": "tor",
+        "link_param": "veranstaltung",
+        "refs": {
+          "veranstaltungsanmeldungen": "veranstaltung"
+        }
+      },
+      "vote": null,
+      "entry": null,
+      "brief": "# Public page `veranstaltung-anmelden`\nGäste öffnen den Link oder QR-Code genau einer Veranstaltung und melden sich ohne Login mit Vorname, Nachname und Anzahl der Personen an.\n\n## Lists (declare exactly these in the surface)\n- `veranstaltungen`: columns `titel`, `datum`, `ort`\n\n## Creates (declare exactly these in the surface)\n- `veranstaltungsanmeldungen`: visitor fields `veranstaltung`, `vorname`, `nachname`, `anzahl_personen`\n\n## A pair of doors per linked record (door_per_record, EF-51)\n- Every `veranstaltungen` record has its OWN read door and write door; the link the owner hands out is `#/public/veranstaltung-anmelden?veranstaltung=<id>&tor=<read>.<write>`, and the client swaps the doors in by itself (`loadPublicPagesConfig('veranstaltung-anmelden')` reads the address). Declare `\"door_per_record\": true` next to `link_param` in the surface. Nothing else changes in how you read and write.\n- The read door answers ONLY this record's children (`veranstaltungsanmeldungen`) and the linked `veranstaltungen` record itself — a client-side narrowing by the reference is harmless but not needed.\n- The write door PRESETS the reference to the `veranstaltungen` on every create: never put that field into a form, `values` or `link` (the platform answers 400 for a client that sends it); the layer drops it from the payload.\n- A link whose doors are gone (closed and renewed, deleted) answers 404: say „Dieser Link ist nicht mehr gültig. Bitte den aktuellen Link oder QR-Code verwenden.“ — never the empty state. When the `veranstaltungen` is closed, the write door is off: the page shows the result view (your status check) and sends nothing.\n- The doors' ids live in the link alone (`tor=`): never a field, never text on the page.\n\n## Link parameter (declare exactly this in the surface)\n- `link_param: { name: 'veranstaltung', entity: 'veranstaltungen', label_field: 'titel' }` — the page opens as `#/public/veranstaltung-anmelden?veranstaltung=<id>` and reads THAT `veranstaltungen` record from its list endpoint; without the parameter it shows a short notice (never a list to pick from — the owner hands out one link per record).\n\n## Availability — mechanical, write nothing for it\nA picker (`useRecordSearch`) never offers a record another record already takes (a booked slot) — the layer leaves it out. To SHOW booked periods, call `useOccupancy(port, '<entity>')` and hand `blocked` to AvailabilityRangePicker; the integration gives the page exactly that read (dates or the reference, never who booked). Never declare a list of bookings with names or contacts to work availability out yourself.\n\nPublish: never from here — every page starts as a draft; the owner publishes it under Verwaltung → Öffentliche Seiten after the build (the plan wishes it published)\n"
+    },
+    {
+      "slug": "mitglied-werden",
+      "purpose": "Interessierte tragen ohne Login Vorname, Nachname, E-Mail-Adresse und gewünschte Sportart ein. Die Seite ist für alle gleich.",
+      "designed": true,
+      "publish": true,
+      "lists": [],
+      "creates": [
+        {
+          "entity": "mitglied_werden",
+          "fields": {
+            "vorname": "user",
+            "nachname": "user",
+            "email": "user",
+            "sportart": "user"
+          },
+          "fixed": {}
+        }
+      ],
+      "visitor_fields": [],
+      "page_sets": [],
+      "record_key": {},
+      "editable": {},
+      "edit_own": false,
+      "link_param": null,
+      "door_per_record": null,
+      "vote": null,
+      "entry": {
+        "entity": "mitglied_werden",
+        "fields": [
+          {
+            "key": "vorname",
+            "required": true
+          },
+          {
+            "key": "nachname",
+            "required": true
+          },
+          {
+            "key": "email",
+            "required": true
+          },
+          {
+            "key": "sportart",
+            "required": true
+          }
+        ],
+        "linkRef": null,
+        "shownRef": null,
+        "subject": null,
+        "keyField": null,
+        "deviceFields": [],
+        "entries": null,
+        "reads": {}
+      },
+      "brief": "# Public page `mitglied-werden`\nInteressierte tragen ohne Login Vorname, Nachname, E-Mail-Adresse und gewünschte Sportart ein. Die Seite ist für alle gleich.\n\n## Creates (declare exactly these in the surface)\n- `mitglied_werden`: visitor fields `vorname`, `nachname`, `email`, `sportart`\n\n## Availability — mechanical, write nothing for it\nA picker (`useRecordSearch`) never offers a record another record already takes (a booked slot) — the layer leaves it out. To SHOW booked periods, call `useOccupancy(port, '<entity>')` and hand `blocked` to AvailabilityRangePicker; the integration gives the page exactly that read (dates or the reference, never who booked). Never declare a list of bookings with names or contacts to work availability out yourself.\n\nPublish: never from here — every page starts as a draft; the owner publishes it under Verwaltung → Öffentliche Seiten after the build (the plan wishes it published)\n"
+    }
+  ],
+  "tools": [
+    {
+      "id": "veranstaltung-qr-view",
+      "purpose": "Zeigt den QR-Code der Anmeldeseite genau einer Veranstaltung bildschirmfüllend in einem eigenen Browsertab, ohne Menü und Kopfzeile. Die Übersicht übergibt die Veranstaltungs-ID als Link-Parameter, so dass der QR-Code direkt auf die Anmeldeseite dieser Veranstaltung zeigt."
+    }
+  ],
+  "covered_by_platform": [
+    {
+      "wish": "Veranstaltungen mit Titel, Datum und Ort anlegen",
+      "feature": "record_form"
+    },
+    {
+      "wish": "Anmeldungen und Mitgliedsanfragen ansehen und durchsuchen",
+      "feature": "list_page"
+    },
+    {
+      "wish": "Anmeldungen je Veranstaltung zählen",
+      "feature": "distribution_view"
+    }
+  ],
+  "ownership": {},
+  "dashboard": {
+    "focus": [
+      "Anmeldungen je Veranstaltung mit Summe der Personen",
+      "Neue Mitgliedsanfragen mit gewünschter Sportart",
+      "Je Veranstaltung ein Klick öffnet den QR-Code bildschirmfüllend in eigenem Tab",
+      "Ein Klick öffnet den QR-Code der Seite Mitglied werden bildschirmfüllend in eigenem Tab",
+      "„QR-Code je Veranstaltung öffnen“ direkt auf der Übersicht: Neben jeder Veranstaltung gibt es einen Klick-Button, der den QR-Code der Anmeldeseite genau dieser Veranstaltung bildschirmfüllend in einem eigenen Browsertab öffnet – bereit zum Vorzeigen oder Ausdrucken"
+    ],
+    "hints": [
+      "Die Veranstaltungen sind nach Datum sortiert, kommende zuerst",
+      "Der QR-Code je Veranstaltung führt auf die Anmeldeseite genau dieser Veranstaltung",
+      "\"QR-Code je Veranstaltung öffnen\" — build it INTO the overview page: Neben jeder Veranstaltung gibt es einen Klick-Button, der den QR-Code der Anmeldeseite genau dieser Veranstaltung bildschirmfüllend in einem eigenen Browsertab öffnet – bereit zum Vorzeigen oder Ausdrucken. Everything the records and their linked lists hold may be shown (the latest entry of a linked list too). Link to no #/intents/… address that does not exist."
+    ],
+    "views": [
+      {
+        "route": "mitglied-werden-qr",
+        "label": {
+          "de": "QR-Code Mitglied werden",
+          "en": "Membership QR code"
+        },
+        "purpose": "Den QR-Code der allgemeinen Seite Mitglied werden bildschirmfüllend zeigen, etwa am Empfang.",
+        "bare": true,
+        "live_seconds": 0,
+        "reads": [],
+        "contract": [
+          "Zeigt nur den QR-Code der öffentlichen Seite Mitglied werden, so groß wie möglich, ohne Menü und Kopfzeile.",
+          "Die Übersicht öffnet diese Ansicht mit einem Klick in einem eigenen Browsertab."
+        ],
+        "shows_marked": "",
+        "edits": [],
+        "compose": []
+      }
+    ],
+    "writes": [],
+    "wishes": []
+  }
+}

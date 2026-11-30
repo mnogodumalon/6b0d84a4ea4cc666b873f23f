@@ -1,0 +1,26 @@
+{
+  "entities": {
+    "Veranstaltungen": {
+      "placeholders_set": 3,
+      "defaults_keys": [
+        "datum"
+      ],
+      "computed_keys": [],
+      "reason": "Keine Formeln, da es nur Titel, Datum und Ort gibt und keine numerische Berechnung möglich ist."
+    },
+    "Veranstaltungsanmeldungen": {
+      "placeholders_set": 4,
+      "defaults_keys": [
+        "anzahl_personen"
+      ],
+      "computed_keys": [],
+      "reason": "Keine Formel, da keine Preisspalte über die Veranstaltung erreichbar ist und kein Datumspaar vorliegt; die Personenanzahl startet mit 1."
+    },
+    "Mitglied werden": {
+      "placeholders_set": 4,
+      "defaults_keys": [],
+      "computed_keys": [],
+      "reason": "Reine Stammdaten ohne numerische Felder, daher keine Formeln und keine sinnvollen Standardwerte."
+    }
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "pages": [
+    {
+      "slug": "mitglied-werden",
+      "component": "designed/MitgliedWerden",
+      "title": "Mitglied werden",
+      "endpoints": [
+        {
+          "entity": "mitglied_werden",
+          "op": "create",
+          "fields": [
+            "vorname",
+            "nachname",
+            "email",
+            "sportart"
+          ]
+        }
+      ]
+    }
+  ]
+}

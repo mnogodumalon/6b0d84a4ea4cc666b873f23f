@@ -1,0 +1,27 @@
+{
+  "pages": {
+    "en": {
+      "+{0} weitere": "+{0} more",
+      "Als Nächstes: {0}{1}.": "Next up: {0}{1}.",
+      "Angemeldete Personen": "Registered people",
+      "Erste Veranstaltung anlegen": "Create first event",
+      "Kommende Veranstaltungen": "Upcoming events",
+      "Lege deine erste Veranstaltung an und zeige ihren QR-Code.": "Create your first event and show its QR code.",
+      "Mitglied werden": "Become a member",
+      "Mitgliedsanfragen": "Membership requests",
+      "Neue Mitgliedsanfragen": "New membership requests",
+      "Noch keine Anfragen — zeige den QR-Code am Empfang.": "No requests yet — show the QR code at reception.",
+      "Noch keine Veranstaltung — lege die erste an.": "No events yet — create the first one.",
+      "Pers.": "Ppl.",
+      "Personen": "People",
+      "QR-Code öffnen": "Open QR code",
+      "QR-Code „Mitglied werden“ zeigen": "Show \"Become a member\" QR code",
+      "Sportart": "Sport",
+      "Veranstaltung anlegen": "Create event",
+      "Wunsch-Sportarten": "Desired sports",
+      "Zuletzt wollte {0} Mitglied werden.": "Most recently, {0} wanted to become a member.",
+      "vorbei": "over"
+    }
+  },
+  "v": 1
+}
